@@ -22,7 +22,12 @@ target_include_directories(ar_tag_based_localizer
   SYSTEM PUBLIC
   ${OpenCV_INCLUDE_DIRS}
 )
-target_link_libraries(ar_tag_based_localizer ${OpenCV_LIBRARIES})
+
+target_link_libraries(ar_tag_based_localizer
+  ${OpenCV_LIBRARIES}
+  aruco
+)
+
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
@@ -34,7 +39,7 @@ if(BUILD_TESTING)
     SYSTEM PUBLIC
     ${OpenCV_INCLUDE_DIRS}
   )
-  target_link_libraries(test_ar_tag_based_localizer ${OpenCV_LIBRARIES})
+  target_link_libraries(test_ar_tag_based_localizer ${OpenCV_LIBRARIES} aruco)
 endif()
 
 ament_auto_package(

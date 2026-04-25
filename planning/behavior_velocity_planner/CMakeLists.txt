@@ -3,6 +3,8 @@ project(behavior_velocity_planner)
 
 find_package(autoware_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(grid_map_core REQUIRED)
+find_package(grid_map_ros REQUIRED)
 
 rosidl_generate_interfaces(
   ${PROJECT_NAME}
@@ -46,4 +48,9 @@ endif()
 ament_auto_package(INSTALL_TO_SHARE
   launch
   config
+)
+
+ament_target_dependencies(behavior_velocity_planner_lib
+  grid_map_core
+  grid_map_ros
 )
